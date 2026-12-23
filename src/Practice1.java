@@ -161,28 +161,88 @@
 // }
 
 
+// import java.util.Scanner;
+
+// public class Practice1{
+//     static String reverse(String s){
+//         String result = "";
+//         for(int i = s.length() - 1 ; i >= 0 ; i--){
+//             result += s.charAt(i);
+//         }
+//         return result;
+//     }
+//     public static void main(String[] args) {
+//         Scanner sc = new Scanner(System.in);
+//         System.out.println("Enter a String: ");
+//         String temp = sc.nextLine();
+//         String reversed = reverse(temp);
+//         System.out.println("Reverse is: "+reverse(temp));
+
+//         if(reversed.equals(temp)){
+//             System.out.println("It is a Palindrome");
+//         }
+//         else{
+//             System.out.println("Not a Palindrome");
+//         }
+//     }
+// }
+
+// import java.util.Scanner;
+
+// public class Practice1{
+//     static int[] fibonacci(int n){
+//         int[] fib = new int[n];
+//         if(n >= 2){
+//             fib[1] = 1;
+//         }
+//         for(int i = 2 ; i < n ; i++){
+//             fib[i] = fib[i - 1] + fib[i - 2];
+//         }
+//         return fib;
+//     }
+
+//     public static void main(String[] args) {
+//         Scanner sc = new Scanner(System.in);
+//         System.out.println("Enter a number: ");
+//         int n = sc.nextInt();
+//         int[] result = fibonacci(n);
+//         for(int i = 0; i < result.length ; i++){
+//             System.out.print(result[i] + " ");
+//         }
+//         sc.close();
+//     }
+// }
+
 import java.util.Scanner;
 
 public class Practice1{
-    static String reverse(String s){
-        String result = "";
-        for(int i = s.length() - 1 ; i >= 0 ; i--){
-            result += s.charAt(i);
+    static boolean isArmstrong(int n){
+        int temp = n;
+        int count = 0;
+        while(temp >  0){
+            temp /= 10;
+            count++;
         }
-        return result;
+        temp = n;
+        int sum = 0;
+        while(temp > 0){
+            int digit = temp % 10;
+            sum += (int) Math.pow(digit, count);
+            temp /= 10;
+        }
+        return sum == n;
     }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.println("Enter a String: ");
-        String temp = sc.nextLine();
-        String reversed = reverse(temp);
-        System.out.println("Reverse is: "+reverse(temp));
-
-        if(reversed.equals(temp)){
-            System.out.println("It is a Palindrome");
+        System.out.println("Enter a number: ");
+        int num = sc.nextInt();
+        if(isArmstrong(num)){
+            System.out.println("Is an Armstrong");
         }
         else{
-            System.out.println("Not a Palindrome");
+            System.out.println("Not an Armstrong");
         }
+        sc.close();
     }
 }
